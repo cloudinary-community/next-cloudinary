@@ -20,6 +20,13 @@ import CodeBlock from '../../components/CodeBlock';
 Signing requests is an easy way to provide enhanced security for your file uploads. This helps
 deter people from making unauthenticated uploads to your cloud.
 
+<Callout emoji={false} type="warning">
+  If you set up signed uploads before December 2026: the old endpoint example signed whatever the browser sent.
+  Update your endpoint to the version below, which only signs `timestamp`, `source` and `upload_preset` for your
+  signed preset, and pass `uploadPreset` to `CldUploadWidget`. If your widget uses `folder`, `tags` or cropping,
+  add those parameters to `ALLOWED_PARAMS`.
+</Callout>
+
 ## Configuring Signed Uploads
 
 Setting up CldUploadWidget to sign uploads is as simple as passing an API endpoint as a prop:
