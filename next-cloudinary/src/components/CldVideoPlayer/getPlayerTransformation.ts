@@ -14,7 +14,7 @@ import type { CldVideoPlayerProps } from './CldVideoPlayer.types';
  */
 
 export function getPlayerTransformation(
-  props: Pick<CldVideoPlayerProps, 'aspectRatio'> & { cropMode?: string },
+  props: Pick<CldVideoPlayerProps, 'aspectRatio' | 'cropMode'>,
   transformation: CloudinaryVideoPlayerOptions['transformation']
 ): CloudinaryVideoPlayerOptions['transformation'] {
   if ( props.aspectRatio && !props.cropMode && Array.isArray(transformation) && isQualityOnly(transformation) ) {
