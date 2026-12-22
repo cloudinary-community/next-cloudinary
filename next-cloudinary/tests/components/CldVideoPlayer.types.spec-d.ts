@@ -2,8 +2,8 @@ import { describe, it, expectTypeOf } from 'vitest';
 
 import type { CldVideoPlayerProps } from '../../src/components/CldVideoPlayer/CldVideoPlayer.types';
 
-// These checks are enforced at compile time: run `tsc` to see a failing one reported as an error.
-// Vitest only runs the file, so it passes whether or not the types are right.
+// Type tests: Vitest's typecheck mode (see vitest.config.ts) runs these with `tsc`, so a wrong
+// type fails `pnpm test`.
 
 describe('CldVideoPlayer', () => {
   describe('CldVideoPlayerProps', () => {
