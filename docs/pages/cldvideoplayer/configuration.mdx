@@ -385,11 +385,32 @@ import Table from '../../components/Table';
   ]}
   data={[
     {
+      prop: 'aspectRatio',
+      type: 'string',
+      default: '-',
+      description: 'Resize the video to this aspect ratio. Use with cropMode to choose how the video is fitted.',
+      example: () => (<code>"16:9"</code>)
+    },
+    {
       prop: 'chapters',
       type: 'object',
       default: '-',
       description: (<span><strong>Check Cloudinary Video Player Api Docs</strong></span>),
       example: (<span><strong>Check Cloudinary Video Api Docs</strong></span>)
+    },
+    {
+      prop: 'cropMode',
+      type: 'string',
+      default: '-',
+      description: (<span>How the video is fitted to <code>aspectRatio</code>: <code>"fill"</code>, <code>"pad"</code> or <code>"smart"</code></span>),
+      example: 'See Aspect Ratio And Cropping Below'
+    },
+    {
+      prop: 'cropPadColor',
+      type: 'string',
+      default: '-',
+      description: (<span>Background color used when <code>cropMode</code> is <code>"pad"</code></span>),
+      example: () => (<code>"#000000"</code>)
     },
     {
       prop: 'preload',
@@ -520,6 +541,27 @@ You can either specify a `src` option with a custom public ID or omit the `src`,
 ID to render an automatically generated preview image.
 
 [View examples](/cldvideoplayer/examples#poster).
+
+### Aspect Ratio And Cropping
+
+The `aspectRatio` prop resizes the video to a ratio such as `"16:9"`. Use `cropMode` to choose how the video is fitted to that ratio:
+
+- `"fill"` crops the video to fill the ratio
+- `"pad"` pads the video to the ratio instead of cropping it, using `cropPadColor` as the background color
+- `"smart"` fills the ratio and lets Cloudinary choose the area to keep automatically
+
+```jsx copy
+<CldVideoPlayer
+  width="1920"
+  height="1080"
+  src="videos/my-video"
+  aspectRatio="16:9"
+  cropMode="pad"
+  cropPadColor="#000000"
+/>
+```
+
+If the poster doesn't load when `aspectRatio` is combined with a `transformation` that sets options such as `effect`, `quality`, or `width` and `height` with `crop`, also set a `cropMode`. Note that `cropMode` changes how the video itself is fitted to the ratio.
 
 ### Text Tracks
 
