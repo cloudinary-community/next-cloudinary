@@ -1,3 +1,10 @@
+## [7.1.2](https://github.com/cloudinary-community/next-cloudinary/compare/v7.1.1...v7.1.2) (2026-12-22)
+
+
+### Bug Fixes
+
+* add cropMode and cropPadColor to the CldVideoPlayer prop types ([5c9fd94](https://github.com/cloudinary-community/next-cloudinary/commit/5c9fd94fb3260cde3606377b0a76a31b59ba5519))
+
 ## [7.1.1](https://github.com/cloudinary-community/next-cloudinary/compare/v7.1.0...v7.1.1) (2026-11-17)
 
 
